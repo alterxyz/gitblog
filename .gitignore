@@ -3,13 +3,8 @@ nohup.out
 .git-credentials
 venv/
 .local/
-regent-consulate/
-regent-managed-folder.md
 .DS_Store
 .env
 .env.*
 .venv/
-.regent-of-folders/
-office-of-regent-managed-folder/
-*.regent-managed-folder/
 *.folder-readme

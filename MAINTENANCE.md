@@ -11,7 +11,9 @@ Extra static pages live in `static/`; the Pages workflow copies them into the ge
 
 The blog and My Artifact are independent projects. Adding an artifact does not require rebuilding or changing the blog.
 
-Local folder-management data is excluded by `.gitignore`. Install the local
+Local folder-management data stays out of the repository: `.local/` is in
+`.gitignore`, and the other names are ignored per clone in `.git/info/exclude`.
+Install the local
 pre-push guard once per clone with `git config core.hooksPath .githooks`.
 It checks Git path metadata in every unpublished commit, including paths added
 and then removed before a push, and rejects local-only history branches.

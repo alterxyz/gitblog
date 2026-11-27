@@ -1,7 +1,7 @@
 // Run with: node --test scripts/check-public-files.test.mjs
 // Every scenario uses throwaway repositories in the system temp directory.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -103,8 +103,8 @@ test('CI: a new branch without a default branch fails closed', () => {
 test('CI: a pushed range with a private path in the middle fails', () => {
   const repo = makeRepo();
   const base = repo.git('rev-parse', 'HEAD');
-  repo.commit('regent-consulate/board.toml');
-  repo.remove('regent-consulate/board.toml');
+  repo.commit('.local/records/board.toml');
+  repo.remove('.local/records/board.toml');
   fails(ci(repo, base, publish(repo, 'master')), /private local paths/);
 });
 
@@ -128,10 +128,24 @@ test('pre-push: unpublished history is checked and local/ branches are blocked',
   repo.git('switch', '-q', '-c', 'feature');
   const clean = repo.commit('docs/note.md');
   passes(repo.run(['--pre-push'], {}, `refs/heads/feature ${clean} refs/heads/feature ${zero}\n`));
-  repo.commit('a/.regent-of-folders/state');
-  const dirty = repo.remove('a/.regent-of-folders/state');
+  repo.commit('a/.local/state');
+  const dirty = repo.remove('a/.local/state');
   fails(repo.run(['--pre-push'], {}, `refs/heads/feature ${dirty} refs/heads/feature ${zero}\n`),
     /private local paths/);
   fails(repo.run(['--pre-push'], {}, `refs/heads/local/x ${clean} refs/heads/local/x ${zero}\n`),
     /Local-only history branches/);
+});
+
+// The guard knows some local folder-management names only as digests. Sample
+// paths for them are kept in the Git-ignored .local/private-path-names.txt.
+// Where that file exists, every sample in it must be blocked.
+const samples = join(dirname(script), '..', '.local', 'private-path-names.txt');
+test('every locally listed private path is blocked', { skip: existsSync(samples) ? false : 'no local sample list' }, () => {
+  const paths = readFileSync(samples, 'utf8').split('\n').map(line => line.trim()).filter(line => line && !line.startsWith('#'));
+  assert.ok(paths.length > 0, 'the sample list is empty');
+  for (const path of paths) {
+    const repo = makeRepo();
+    repo.commit(path);
+    fails(repo.run([]), /Git index contains private local paths/);
+  }
 });
