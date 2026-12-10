@@ -50,6 +50,10 @@ commit in the command above. Open follow-up work is in `TODO.md`.
   shortcodes in `config.toml`, and explicit read permissions for the Pages job.
   From the 2026-12 review: a Pages artifact named per run attempt, a wait for
   that artifact before deploying, and the `actions: read` permission it needs.
+  The wait checks the REST artifact list, but `deploy-pages` lists artifacts
+  through another service, so it can still fail with `No artifacts named
+  "pages-artifact-1"`. That happened once on 2026-12-10; re-running the run
+  deployed it. If it happens again, re-run the failed run.
 - Not ported: the July 2026 move from Zola to Astro (AstroPaper theme, a fork
   of isite, CJK preview images, an RSS check). It changes the site design and
   moves posts from `/issue-N/` to `/posts/issue-N/`, so old links would break.
