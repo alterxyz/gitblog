@@ -80,11 +80,12 @@ address with where it goes and stops on any problem.
 
 ## Rolling back to Zola
 
-The move to Astro is one merge commit on `master` (2026-12-10). To go back to
-the Zola site, revert that merge and push; the push deploys the Zola version:
+The move to Astro is merge commit `e17109a` on `master` (2026-12-10). To go
+back to the Zola site, revert that merge and push; the push deploys the Zola
+version:
 
 ```sh
-git revert -m 1 <merge commit>   # git log --merges --oneline --grep "Move the blog to Astro"
+git revert -m 1 e17109a
 git push origin master
 ```
 
