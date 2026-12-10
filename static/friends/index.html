@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="alterxyz 的友链：朋友们的博客。">
+  <meta property="og:title" content="友链 · alterxyz's Blog">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blog.alterxyz.com/friends/">
+  <meta property="og:description" content="alterxyz 的友链：朋友们的博客。">
+  <meta property="og:site_name" content="alterxyz's Blog">
+  <link rel="canonical" href="https://blog.alterxyz.com/friends/">
+  <title>友链 · alterxyz's Blog</title>
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/slideout/1.0.1/slideout.min.js"></script>
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .friend-list { margin: 1.5em 0 0; padding: 0; list-style: none; }
+    .friend-list li { padding: .9em 0; border-bottom: 1px solid #eee; }
+    .friend-list li:first-child { border-top: 1px solid #eee; }
+    .friend-name { font-size: 1.15em; }
+    .friend-host { margin-left: .6em; font-size: .85em; color: #757575; }
+    .friend-desc { display: block; margin-top: .2em; color: #757575; }
+  </style>
+  <!--
+    A static page outside the theme: the menu below is a copy of even_menu in
+    config.toml. When that menu changes, change it here too.
+    To add a friend, add one <li> to .friend-list, and add the same friend to
+    the home page at alterxyz.com.
+  -->
+</head>
+<body>
+  <div class="container">
+
+    <div id="mobile-navbar" class="mobile-navbar">
+      <div class="mobile-header-logo">
+        <a href="/" class="logo">alterxyz's Blog</a>
+      </div>
+      <div class="mobile-navbar-icon icon-out">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="mobile-menu slideout-menu slideout-menu-left">
+      <ul class="mobile-menu-list">
+        <li class="mobile-menu-item"><a href="/">Home</a></li>
+        <li class="mobile-menu-item"><a href="/tags/llm/">LLM</a></li>
+        <li class="mobile-menu-item"><a href="/tags/promptengineering/">Prompt Engineering</a></li>
+        <li class="mobile-menu-item"><a href="https://artifact.alterxyz.com/">Artifacts</a></li>
+        <li class="mobile-menu-item"><a href="/friends/">Friends</a></li>
+      </ul>
+    </nav>
+
+    <header id="header">
+      <div class="logo"><a href="/">alterxyz's Blog</a></div>
+      <nav class="menu">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/tags/llm/">LLM</a></li>
+          <li><a href="/tags/promptengineering/">Prompt Engineering</a></li>
+          <li><a href="https://artifact.alterxyz.com/">Artifacts</a></li>
+          <li class="active"><a href="/friends/">Friends</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="content" id="mobile-panel">
+        <article class="post">
+          <header class="post__header">
+            <h1 class="post__title">友链</h1>
+          </header>
+          <div class="post-content">
+            <p>朋友们的博客。</p>
+            <ul class="friend-list">
+              <li>
+                <a class="friend-name" href="https://stv.pm/blog/">Steven Lynn</a><span class="friend-host">stv.pm/blog</span>
+                <span class="friend-desc">关于 AI、产品与生活的笔记</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="/even.js"></script>
+</body>
+</html>

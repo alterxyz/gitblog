@@ -7,6 +7,11 @@ Articles remain in the repository's GitHub Issues. The existing GitHub Actions w
 
 The navigation menu lives in `config.toml`. Its Artifacts entry points to <https://artifact.alterxyz.com/>. The stable shortcut <https://blog.alterxyz.com/artifacts/> is a static HTML redirect to the same site, with a clickable fallback link.
 
+The menu entry Friends points to <https://blog.alterxyz.com/friends/>, the
+friend links page `static/friends/index.html`. It is a static page, so its menu
+is a hand-made copy of the one in `config.toml`: when you change that menu,
+change the copy too. To add a friend, add one `<li>` to its list.
+
 Extra static pages live in `static/`; the Pages workflow copies them into the generated site's static directory before building. Pushes to `master` that change `config.toml`, `static/`, or the Pages workflow automatically deploy. Issue edits keep using the existing publishing flow. A manual run of **Deploy static content to Pages** is available for other rebuilds.
 
 The blog and My Artifact are independent projects. Adding an artifact does not require rebuilding or changing the blog.
