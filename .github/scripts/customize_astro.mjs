@@ -82,10 +82,11 @@ const packageJsonPath = join(rootDir, "package.json");
 const defaultOgJpgPath = join(rootDir, "public/default-og.jpg");
 const astroAssetsDir = new URL("../astro/", import.meta.url);
 
-const { SOCIAL_X_URL, SOCIAL_TELEGRAM_URL } = process.env;
-if (!SOCIAL_X_URL || !SOCIAL_TELEGRAM_URL) {
+// alterxyz: only an X link; upstream also requires SOCIAL_TELEGRAM_URL.
+const { SOCIAL_X_URL } = process.env;
+if (!SOCIAL_X_URL) {
   throw new Error(
-    "SOCIAL_X_URL and SOCIAL_TELEGRAM_URL must be configured in the workflow",
+    "SOCIAL_X_URL must be configured in the workflow",
   );
 }
 
@@ -147,7 +148,8 @@ await Promise.all([
   rm(tocListPath, { force: true }),
 ]);
 
-// 2. Customize Header navigation (Top + About -> issue-282).
+// 2. Customize Header navigation.
+//    alterxyz: Artifacts and Friends replace upstream's Top tag and About post.
 {
   const header = await readFile(headerPath, "utf8");
   const defaultAboutNav = `        <li class="col-span-2">
@@ -160,19 +162,14 @@ await Promise.all([
         </li>`;
 
   const tagNav = `        <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "tags/top")}
-            class:list={{ "active-nav": isActive("/tags/top") }}
-          >
-            Top
-          </a>
+          <a href="https://artifact.alterxyz.com/">Artifacts</a>
         </li>
         <li class="col-span-2">
           <a
-            href={getRelativeLocaleUrl(locale, "posts/issue-282")}
-            class:list={{ "active-nav": isActive("/about") }}
+            href={getRelativeLocaleUrl(locale, "friends")}
+            class:list={{ "active-nav": isActive("/friends") }}
           >
-            {t.nav.about}
+            Friends
           </a>
         </li>`;
 
@@ -188,12 +185,6 @@ await Promise.all([
     withNav,
     activeNavFunction,
     `${activeNavFunction}
-  const [, section, slug] = currentPath.split("/");
-  if (section === "tags" && slug === "top") return path === "/tags/top";
-  if ((section === "tags" && slug === "about") || currentPath === "/posts/issue-282") {
-    return path === "/about";
-  }
-  if (path === "/tags/top") return false;
 `,
     "navigation active-state function",
     headerPath,
@@ -224,7 +215,6 @@ await Promise.all([
   socials: [
     { name: "github", url: ${githubURL} },
     { name: "x", url: ${JSON.stringify(SOCIAL_X_URL)} },
-    { name: "telegram", url: ${JSON.stringify(SOCIAL_TELEGRAM_URL)} },
   ],`;
 
   const siteConfig = replaceExactly(

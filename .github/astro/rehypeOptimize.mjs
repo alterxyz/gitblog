@@ -75,6 +75,14 @@ export function rehypeOptimize() {
         }
       }
 
+      // alterxyz: an image pasted into an issue arrives as a raw HTML <img>
+      // block, which step 2 never sees; give it the same loading hints.
+      if (node.type === "raw" && /^\s*<img\b[^>]*>\s*$/i.test(node.value)) {
+        const hint = imageIndex === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
+        node.value = node.value.replace(/<img\b/i, `<img decoding="async" ${hint}`);
+        imageIndex += 1;
+      }
+
       if (Array.isArray(node.children)) {
         const nextInsideAnchor = insideAnchor || (isElement && tag === "a");
         for (const child of node.children) {

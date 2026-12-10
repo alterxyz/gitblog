@@ -89,6 +89,14 @@ const [generatedXML, liveXML] = await Promise.all([
 ]);
 const generated = issueEntries(generatedXML, generatedSource);
 const live = issueEntries(liveXML, liveSource);
+// alterxyz: the first Astro deployment replaces the Zola feed (links at
+// /issue-N/), so every identity changes once; compare once Astro is live.
+const liveIsZola = [...live.values()].every(
+  (entry) => !entry.link?.includes("/posts/issue-"),
+);
+if (liveIsZola) {
+  console.log("RSS stability: production still serves the Zola feed; skipped the comparison");
+}
 
 for (const [number, entry] of generated) {
   const expected = `${normalizedSiteURL}/posts/issue-${number}/`;
@@ -97,7 +105,7 @@ for (const [number, entry] of generated) {
       `RSS identity for issue #${number} changed from the stable form: ${JSON.stringify(entry)}`,
     );
   }
-  const previous = live.get(number);
+  const previous = liveIsZola ? undefined : live.get(number);
   if (previous && number !== changedIssue) {
     const fields = ["guid", "link", "title", "description", "pubDate"];
     const changedFields = fields.filter(

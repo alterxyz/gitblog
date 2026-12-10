@@ -1,0 +1,57 @@
+---
+// alterxyz: the friend links page at /friends/. To add a friend, add one
+// entry to `friends`, and add the same friend to the home page at alterxyz.com.
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const friends = [
+  {
+    name: "Steven Lynn",
+    url: "https://stv.pm/blog/",
+    host: "stv.pm/blog",
+    desc: "关于 AI、产品与生活的笔记",
+  },
+  {
+    name: "yihong0618",
+    url: "https://blog.yihong0618.me/",
+    host: "blog.yihong0618.me",
+    desc: "People Die, but Long Live GitHub",
+    lang: "en",
+  },
+];
+---
+
+<Layout
+  title={`友链 · ${config.site.title}`}
+  description="alterxyz 的友链：朋友们的博客。"
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="友链" pageDesc="朋友们的博客。">
+    <ul class="friend-list">
+      {
+        friends.map(f => (
+          <li>
+            <a class="friend-name" href={f.url}>{f.name}</a>
+            <span class="friend-host">{f.host}</span>
+            <span class="friend-desc" lang={f.lang}>{f.desc}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Main>
+  <Footer />
+</Layout>
+
+<style>
+  .friend-list { margin: 1.5em 0 0; padding: 0; list-style: none; }
+  .friend-list li { padding: .9em 0; border-bottom: 1px solid var(--color-border); }
+  .friend-list li:first-child { border-top: 1px solid var(--color-border); }
+  .friend-name { font-size: 1.15em; color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; }
+  .friend-host { margin-left: .6em; font-size: .85em; opacity: .75; }
+  .friend-desc { display: block; margin-top: .2em; opacity: .75; }
+</style>
