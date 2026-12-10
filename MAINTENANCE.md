@@ -40,11 +40,12 @@ To see upstream code changes since the last review:
 ```sh
 git remote add upstream https://github.com/yihong0618/gitblog.git  # once per clone
 git fetch upstream
-git diff cc28e4c..upstream/master -- . ':!BACKUP' ':!README.md' ':!feed.xml'
+git diff b87039a..upstream/master -- . ':!BACKUP' ':!README.md' ':!feed.xml'
 ```
 
-Last review: upstream `cc28e4c` (2026-10-26). After a review, replace that
-commit in the command above.
+Last review: upstream `b87039a` (2026-12-09). After a review, replace that
+commit in the command above. The follow-up plan from the last review is in
+`TODO.md`.
 
 - Ported: isite v0.2.4 (renamed release files), code highlighting and emoji
   shortcodes in `config.toml`, and explicit read permissions for the Pages job.

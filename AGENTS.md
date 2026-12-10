@@ -1,6 +1,7 @@
 # My Blog
 
 This repository maintains blog.alterxyz.com through GitHub Pages.
+Open work, including the plan to follow upstream, is in `TODO.md`.
 
 - Keep existing articles and the GitHub Issues publishing flow intact.
 - Change site navigation in `config.toml`; extra standalone pages belong in `static/`.
