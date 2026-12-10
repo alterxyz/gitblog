@@ -1,10 +1,22 @@
 # My Blog
 
-This repository maintains blog.alterxyz.com through GitHub Pages.
-Open work, including the plan to follow upstream, is in `TODO.md`.
+This repository maintains blog.alterxyz.com through GitHub Pages. The site is
+built with isite and Astro (AstroPaper); `MAINTENANCE.md` says how, and how to
+roll back to the Zola version. Open work is in `TODO.md`.
+
+**Follow upstream; do not customize.** On 2026-12-10 the owner decided that this
+blog follows upstream `yihong0618/gitblog` as it is: take upstream's theme,
+scripts, build, checks, look and features, and trust its choices. Change only
+what would break otherwise: old addresses, the `/rss.xml` address, the custom
+domain, the upstream author's own details and services, and the Artifacts and
+Friends menu entries. Do not add features or enhancements of our own.
 
 - Keep existing articles and the GitHub Issues publishing flow intact.
-- Change site navigation in `config.toml`; extra standalone pages belong in `static/`.
+- Our changes inside upstream's files are marked `alterxyz:`; the rest are in
+  `.github/scripts/alterxyz_*.mjs` and `site/`. Files in `static/` are copied to
+  the site root as they are.
+- Posts are at `/posts/issue-N/`. Every address of the old Zola site keeps working
+  through redirects listed in `site/legacy.json`; keep that file as it is.
 - `static/artifacts/index.html` redirects to the independent My Artifact site.
 - The main deployment workflow is `.github/workflows/generate_site.yml`.
 - `README.md` and `BACKUP/` are generated from Issues, not the authoritative place to edit article text.

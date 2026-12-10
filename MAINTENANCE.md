@@ -3,18 +3,95 @@
 Live site: <https://blog.alterxyz.com/>  
 Source repository: <https://github.com/alterxyz/gitblog>
 
-Articles remain in the repository's GitHub Issues. The existing GitHub Actions workflow generates the site with isite and Zola, then publishes it to GitHub Pages. The README and `BACKUP/` files are generated separately; avoid editing those files as the source of an article.
+Articles remain in the repository's GitHub Issues. The GitHub Actions workflow
+**Deploy static content to Pages** (`.github/workflows/generate_site.yml`)
+generates the site the way upstream does, with isite and Astro (the AstroPaper
+theme), then publishes it to GitHub Pages. It runs when an Issue or comment
+changes, when a push to `master` changes `static/`, `site/`, `.github/astro/`,
+`.github/scripts/` or the workflow, and by hand. The README and `BACKUP/` files
+are generated separately by `generate_readme.yml`; avoid editing those files as
+the source of an article.
 
-The navigation menu lives in `config.toml`. Its Artifacts entry points to <https://artifact.alterxyz.com/>. The stable shortcut <https://blog.alterxyz.com/artifacts/> is a static HTML redirect to the same site, with a clickable fallback link.
+Each post is at `/posts/issue-N/`, where N is its issue number. The feed stays
+at `/rss.xml`; as upstream builds it, each item's date is the post's last edit.
+The home page at alterxyz.com reads that feed.
 
-The menu entry Friends points to <https://blog.alterxyz.com/friends/>, the
-friend links page `static/friends/index.html`. It is a static page, so its menu
-is a hand-made copy of the one in `config.toml`: when you change that menu,
-change the copy too. To add a friend, add one `<li>` to its list.
+The custom domain `blog.alterxyz.com` is set in the repository's Pages
+settings (no `CNAME` file is needed with Actions deployments).
 
-Extra static pages live in `static/`; the Pages workflow copies them into the generated site's static directory before building. Pushes to `master` that change `config.toml`, `static/`, or the Pages workflow automatically deploy. Issue edits keep using the existing publishing flow. A manual run of **Deploy static content to Pages** is available for other rebuilds.
+## Following upstream
 
-The blog and My Artifact are independent projects. Adding an artifact does not require rebuilding or changing the blog.
+On 2026-12-10 the owner decided that this blog follows upstream
+`yihong0618/gitblog` as it is and trusts its choices (see `AGENTS.md`). We change
+only what would break otherwise:
+
+- In upstream's files, marked `alterxyz:`: the menu (Artifacts and Friends
+  instead of upstream's Top tag and About post), social links (GitHub and X;
+  no Telegram), the RSS check skipping its comparison once while production
+  still serves the Zola feed, and loading hints for images pasted into an issue
+  as raw `<img>` tags (upstream's `verify_site.mjs` stops the build without
+  them, and its optimizer only handles Markdown images).
+- `.github/scripts/alterxyz_site.mjs`: isite takes the site description from the
+  GitHub repository description, which this fork inherited from upstream (his
+  tagline); the script puts the blog's own line in its place. It also adds the
+  friends page (`site/friends.astro`) and copies `static/` to the site root
+  (`/artifacts/` redirects to <https://artifact.alterxyz.com/>).
+- `.github/scripts/alterxyz_legacy.mjs` and `alterxyz_verify.mjs`: every address
+  of the old Zola site, listed in `site/legacy.json`, keeps working through a
+  redirect page (old heading anchors such as `/issue-7/#xi-shi` included, and
+  the old per-tag feeds), and the build stops if any of them, a post in
+  `rss.xml`, or our pages go missing, or upstream's personal links return.
+- The workflow pins AstroPaper (`ASTRO_PAPER_REVISION`). Upstream follows its
+  `main`, because his customization script changes with it; our copy only
+  changes when we port it, so an unpinned theme could stop every deployment.
+
+To see upstream code changes since the last review:
+
+```sh
+git remote add upstream https://github.com/yihong0618/gitblog.git  # once per clone
+git fetch upstream
+git diff 0ff2f9b..upstream/master -- . ':!BACKUP' ':!README.md' ':!feed.xml'
+```
+
+Last review: upstream `0ff2f9b` (2026-12-10). After a review, replace that
+commit in the command above.
+
+To take an upstream change: copy his files under `.github/astro/` and
+`.github/scripts/` again (`git checkout upstream/master -- <path>`), re-apply
+the `alterxyz:` changes, port changes to his workflow into ours by hand (his
+carries his domain and social links), set `ISITE_REVISION` to his, and set
+`ASTRO_PAPER_REVISION` to AstroPaper's `main` of that day. Then run a full
+build (below) before pushing. Upstream `master` mixes the template code
+with his posts (`BACKUP/`, `README.md`, `feed.xml`): do not merge it, rebase
+onto it, or use **Sync fork** on GitHub. The `tui/` reader is his own app and
+is not ported.
+
+`deploy-pages` sometimes reports `No artifacts named "pages-artifact-1"` even
+though the upload worked (once on 2026-12-10); re-run the failed run.
+
+## Checking a change before pushing
+
+Run the workflow's steps in a scratch copy of the repository (not in this
+folder): build isite at `ISITE_REVISION`, copy AstroPaper at
+`ASTRO_PAPER_REVISION` to `output`, run `isite generate` with a token passed
+as `GH_TOKEN=$(gh auth token)`, `npm install --prefix output`, then the
+scripts in the order of the workflow. `alterxyz_verify.mjs` prints every old
+address with where it goes and stops on any problem.
+
+## Rolling back to Zola
+
+The move to Astro is one merge commit on `master` (2026-12-10). To go back to
+the Zola site, revert that merge and push; the push deploys the Zola version:
+
+```sh
+git revert -m 1 <merge commit>   # git log --merges --oneline --grep "Move the blog to Astro"
+git push origin master
+```
+
+The Zola site served `/issue-N/` directly; after a rollback the new
+`/posts/issue-N/` addresses stop working.
+
+## Local guards
 
 Local folder-management data stays out of the repository: `.local/` is in
 `.gitignore`, and the other names are ignored per clone in `.git/info/exclude`.
@@ -27,58 +104,3 @@ Neither check opens private records or key files.
 For a new branch or tag, CI checks the commits that the default branch does
 not contain yet. After changing the check, run
 `node --test scripts/check-public-files.test.mjs`; CI runs the same tests.
-
-## Upstream
-
-This repository is a GitHub fork of <https://github.com/yihong0618/gitblog>.
-Upstream `master` mixes the template code with another author's posts
-(`BACKUP/`, `README.md`, `feed.xml`). Do not merge it, rebase onto it, or use
-**Sync fork** on GitHub. Port useful code changes by hand.
-
-To see upstream code changes since the last review:
-
-```sh
-git remote add upstream https://github.com/yihong0618/gitblog.git  # once per clone
-git fetch upstream
-git diff 0ff2f9b..upstream/master -- . ':!BACKUP' ':!README.md' ':!feed.xml'
-```
-
-Last review: upstream `0ff2f9b` (2026-12-10). After a review, replace that
-commit in the command above. Open follow-up work is in `TODO.md`.
-
-- Ported: isite v0.2.4 (renamed release files), code highlighting and emoji
-  shortcodes in `config.toml`, and explicit read permissions for the Pages job.
-  From the 2026-12 review: a Pages artifact named per run attempt, a wait for
-  that artifact before deploying, and the `actions: read` permission it needs.
-  The wait checks the REST artifact list, but `deploy-pages` lists artifacts
-  through another service, so it can still fail with `No artifacts named
-  "pages-artifact-1"`. That happened once on 2026-12-10; re-running the run
-  deployed it. If it happens again, re-run the failed run.
-- Not ported: the July 2026 move from Zola to Astro (AstroPaper theme, a fork
-  of isite, CJK preview images, an RSS check). It changes the site design and
-  moves posts from `/issue-N/` to `/posts/issue-N/`, so old links would break.
-  On 2026-11-16 the owner decided to stay on Zola for now. If a new design is
-  wanted later, migrate with redirects from every old `/issue-N/` address.
-  Later Astro-only work (search index, page scripts, `verify_site.mjs`) and
-  the `tui/` reader are not ported either.
-
-## Versions
-
-The Pages workflow pins three things; upgrade them together and compare the
-built pages with the live site before pushing.
-
-- isite v0.3.2 (`ISITE_VERSION`). isite v0.4 renders each post to HTML
-  itself, so Zola no longer sees the headings: the table of contents
-  disappears, heading anchors such as `/issue-7/#xi-shi` change, and code
-  blocks lose their colours in the even theme. Stay on v0.3.x unless the
-  site moves to another engine. isite v0.4 also defaults to Hugo, so a newer
-  isite needs `--engine zola`, which the workflow already passes.
-- Zola v0.23.6 (`ZOLA_VERSION`). Zola 0.22 moved highlighting to
-  `[markdown.highlighting]` with new theme names; `one-dark-pro` is the
-  closest to the old default. Zola 0.23 runs Tera on post content, so
-  `skip_content_templating` keeps text such as `{{ name }}` or `{% if %}` in
-  a post as it is; without it one such post fails the whole build.
-- The even theme at a fixed commit (`EVEN_REVISION`) of branch `terav2` in
-  `kemingy/even`, the port of the theme to Zola 0.23. The default branch
-  `main` still targets older Zola. If that commit ever becomes unreachable,
-  the build fails at the theme step; pick the new head of the Zola 0.23 port.

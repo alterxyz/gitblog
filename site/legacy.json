@@ -1,0 +1,941 @@
+{
+ "_comment": "Addresses of the Zola site that served blog.alterxyz.com until 2026-12-10, taken from the live site that day. The Astro build keeps each one working with a page or a redirect. Do not regenerate.",
+ "sitemap": [
+  "/",
+  "/categories/",
+  "/issue-10/",
+  "/issue-11/",
+  "/issue-12/",
+  "/issue-13/",
+  "/issue-15/",
+  "/issue-16/",
+  "/issue-17/",
+  "/issue-18/",
+  "/issue-19/",
+  "/issue-2/",
+  "/issue-20/",
+  "/issue-21/",
+  "/issue-3/",
+  "/issue-4/",
+  "/issue-5/",
+  "/issue-6/",
+  "/issue-7/",
+  "/issue-9/",
+  "/page/1/",
+  "/page/2/",
+  "/tags/",
+  "/tags/ge-ren-zhe-xue/",
+  "/tags/llm/",
+  "/tags/promptengineering/",
+  "/tags/xiao-sui-bi/",
+  "/tags/zhu-yi-li-bi-ji/"
+ ],
+ "extra": [
+  "/rss.xml",
+  "/artifacts/",
+  "/friends/",
+  "/tags/ge-ren-zhe-xue/rss.xml",
+  "/tags/llm/rss.xml",
+  "/tags/promptengineering/rss.xml",
+  "/tags/xiao-sui-bi/rss.xml",
+  "/tags/zhu-yi-li-bi-ji/rss.xml"
+ ],
+ "tags": {
+  "ge-ren-zhe-xue": "个人哲学",
+  "llm": "LLM",
+  "promptengineering": "PromptEngineering",
+  "xiao-sui-bi": "小随笔",
+  "zhu-yi-li-bi-ji": "注意力笔记"
+ },
+ "pages": {
+  "/categories/": "/tags/",
+  "/page/1/": "/",
+  "/page/2/": "/posts/2/"
+ },
+ "anchors": {
+  "10": [
+   [
+    "xiao-sui-bi",
+    "小随笔"
+   ],
+   [
+    "xiao-sui-bi-20250704-07xx",
+    "小随笔 20250704-07xx"
+   ]
+  ],
+  "11": [],
+  "12": [],
+  "13": [
+   [
+    "zhong-shi-yu-bian-ji",
+    "重试与编辑"
+   ],
+   [
+    "yan-yi-de-xin-xi-generalized-information",
+    "广义的信息 (Generalized Information)"
+   ],
+   [
+    "1-xiang-nong-xin-xi-shannon-information-zuo-wei-bu-que-ding-xing-de-xiao-chu",
+    "1. 香农信息 (Shannon Information)：作为不确定性的消除"
+   ],
+   [
+    "2-bei-te-sen-xin-xi-bateson-information-chan-sheng-ying-xiang-de-chai-yi",
+    "2. 贝特森信息 (Bateson Information)：产生影响的差异"
+   ],
+   [
+    "3-kong-zhi-lun-sheng-wu-xue-xin-xi-zuo-wei-zu-zhi-he-zhi-ling",
+    "3. 控制论/生物学信息：作为组织和指令"
+   ],
+   [
+    "4-wu-li-xue-xin-xi-zuo-wei-shi-zai-de-ji-ben-gou-cheng",
+    "4. 物理学信息：作为实在的基本构成"
+   ],
+   [
+    "zong-jie-yan-yi-xin-xi-de-si-ge-ceng-ci",
+    "总结：广义信息的四个层次"
+   ],
+   [
+    "hui-dao-nin-zui-chu-de-wen-ti",
+    "回到您最初的问题"
+   ],
+   [
+    "ji-xu-die-dai",
+    "继续迭代"
+   ],
+   [
+    "yan-yi-de-xin-xi-generalized-information-1",
+    "广义的信息 (Generalized Information)"
+   ],
+   [
+    "1-xiang-nong-xin-xi-zuo-wei-bu-que-ding-xing-de-xiao-chu",
+    "1. 香农信息：作为“不确定性的消除”"
+   ],
+   [
+    "2-suan-fa-xin-xi-zuo-wei-miao-shu-de-fu-za-du",
+    "2. 算法信息：作为“描述的复杂度”"
+   ],
+   [
+    "3-wu-li-xin-xi-zuo-wei-yu-zhou-de-ji-ben-gou-cheng",
+    "3. 物理信息：作为“宇宙的基本构成”"
+   ],
+   [
+    "xiao-jie-yan-yi-xin-xi-de-tu-jing",
+    "小结：广义信息的图景"
+   ],
+   [
+    "huo-zhe-shuo-memory-information-jiu-shi-agent-de-li-xiang-xing-tai",
+    "或者说 memory / information 就是 agent 的理想形态？"
+   ],
+   [
+    "wo-men-neng-gou-fu-xian-ni-si-de-ling-hun-ye-ji-shi-jie-ni",
+    "我们能够复现拟似的\"灵魂\"也即\"世界\"呢?"
+   ],
+   [
+    "fan-si-yi-shang-nei-rong",
+    "反思以上内容"
+   ],
+   [
+    "xiao-tan-nei-rong-ben-shen",
+    "小谈内容本身"
+   ],
+   [
+    "xiao-jie-lun",
+    "小结论"
+   ]
+  ],
+  "15": [
+   [
+    "qian-yan",
+    "前言"
+   ],
+   [
+    "di-yi-bu-fen-willingness-system-chu-kui",
+    "第一部分：Willingness System 初窥"
+   ],
+   [
+    "1-1-zhong-xin-li-jie-yi-zhi",
+    "1.1 重新理解\"意志\""
+   ],
+   [
+    "1-2-llm-ji-ti-wu-yi-shi-yi-zhi-ti",
+    "1.2 LLM：集体无意识意志体"
+   ],
+   [
+    "1-3-willingness-system-jia-gou",
+    "1.3 Willingness System 架构"
+   ],
+   [
+    "di-er-bu-fen-yuan-dong-li-xue-kuang-jia",
+    "第二部分：元动力学框架"
+   ],
+   [
+    "2-1-shi-jie-de-san-ceng-gou-cheng",
+    "2.1 世界的三层构成"
+   ],
+   [
+    "2-2-ceng-ci-jian-de-dong-tai-guan-xi",
+    "2.2 层次间的动态关系"
+   ],
+   [
+    "2-3-yuan-dong-li-xue-zuo-wei-shi-jie-kuang-jia",
+    "2.3 元动力学作为\"世界框架\""
+   ]
+  ],
+  "16": [
+   [
+    "yuan-dong-li-xue-meta-dynamics",
+    "元动力学（Meta-dynamics）"
+   ],
+   [
+    "qian-yan",
+    "前言"
+   ],
+   [
+    "di-yi-bu-fen-willingness-system-chu-kui",
+    "第一部分：Willingness System 初窥"
+   ],
+   [
+    "1-1-qi-dian-da-mo-xing-neng-zuo-jue-ce",
+    "1.1 起点：大模型能做决策"
+   ],
+   [
+    "1-2-zhong-xin-li-jie-willingness",
+    "1.2 重新理解\"Willingness\""
+   ],
+   [
+    "1-3-llm-ji-ti-wu-yi-shi-yi-zhi-ti",
+    "1.3 LLM：集体无意识意志体"
+   ],
+   [
+    "1-4-shi-ti-jiao-se-jiao-se-dong-tai-bang-ding",
+    "1.4 实体 ≠ 角色（角色动态绑定）"
+   ],
+   [
+    "1-5-willingness-system-jia-gou",
+    "1.5 Willingness System 架构"
+   ],
+   [
+    "1-6-human-as-unit-ren-zuo-wei-zhi-xing-dan-yuan",
+    "1.6 Human as Unit — 人作为执行单元"
+   ],
+   [
+    "zhe-bu-shi-xin-fa-ming",
+    "这不是\"新发明\""
+   ],
+   [
+    "ren-zuo-wei-unit-bei-diao-du-de-he-li-chang-jing",
+    "人作为 Unit 被调度的合理场景"
+   ],
+   [
+    "ren-zuo-wei-m-de-ti-gong-zhe",
+    "人作为 M 的提供者"
+   ],
+   [
+    "ai-diao-du-ren",
+    "AI 调度人"
+   ],
+   [
+    "ren-zai-xiang-mu-zhong-de-duo-zhong-jiao-se",
+    "人在项目中的多重角色"
+   ],
+   [
+    "di-er-bu-fen-yuan-dong-li-xue-kuang-jia",
+    "第二部分：元动力学框架"
+   ],
+   [
+    "2-1-shi-jie-de-san-ceng-gou-cheng",
+    "2.1 世界的三层构成"
+   ],
+   [
+    "di-yi-ceng-m-di-yi-sheng-cheng-yuan-jing",
+    "第一层：M（第一声称 / 愿景）"
+   ],
+   [
+    "di-er-ceng-w-yi-zhi-yi-yuan",
+    "第二层：W（意志/意愿）"
+   ],
+   [
+    "di-san-ceng-p-wu-li-ji-jie-zhi-xing",
+    "第三层：P（物理/机械/执行）"
+   ],
+   [
+    "2-2-world-de-ji-chong-cheng-hu",
+    "2.2 World 的几种称呼"
+   ],
+   [
+    "2-3-you-sun-de-ke-xuan-fan-yi",
+    "2.3 有损的可选翻译"
+   ],
+   [
+    "2-4-yuan-dong-li-xue-zuo-wei-shi-jie-kuang-jia",
+    "2.4 元动力学作为\"世界框架\""
+   ],
+   [
+    "2-4-1-shi-jie-shi-wu-chu-bu-zai-de",
+    "2.4.1 世界是无处不在的"
+   ],
+   [
+    "2-4-2-you-mei-you-bi-yao",
+    "2.4.2 有没有必要"
+   ],
+   [
+    "2-4-3-jie-gou-wan-zheng-xing",
+    "2.4.3 结构完整性"
+   ],
+   [
+    "2-5-shi-jie-de-qian-tao",
+    "2.5 世界的嵌套"
+   ],
+   [
+    "2-6-artifact-de-kua-shi-jie-yue-qian",
+    "2.6 Artifact 的跨世界跃迁"
+   ],
+   [
+    "2-7-chan-chu-lei-xing",
+    "2.7 产出类型"
+   ],
+   [
+    "2-8-wz-flood-xian-dai-gong-zuo-de-ben-zhi",
+    "2.8 Wz flood：现代工作的本质"
+   ],
+   [
+    "2-9-da-yi-tong-ke-xing-xing",
+    "2.9 大一统可行性"
+   ],
+   [
+    "shen-me-shi-da-yi-tong",
+    "什么是\"大一统\""
+   ],
+   [
+    "da-yi-tong-de-ji-chu",
+    "大一统的基础"
+   ],
+   [
+    "tui-lun-chi-du-wu-guan-xing",
+    "推论：尺度无关性"
+   ],
+   [
+    "di-san-bu-fen-duo-shi-jie-xie-tong",
+    "第三部分：多世界协同"
+   ],
+   [
+    "3-1-shuang-xiang-di-gui-zhan-kai-yu-huan-yuan",
+    "3.1 双向递归：展开与还原"
+   ],
+   [
+    "zu-he-hou-fa-sheng-liao-shen-me",
+    "组合后发生了什么"
+   ],
+   [
+    "shuang-xiang-zhan-kai",
+    "双向展开"
+   ],
+   [
+    "lu-jing-yi-lai-zhan-kai-shun-xu-ying-xiang-jie-guo",
+    "路径依赖：展开顺序影响结果"
+   ],
+   [
+    "di-gui-shen-du-ceng-ceng-jia-ma",
+    "递归深度：层层加码"
+   ],
+   [
+    "yong-xian-te-xing",
+    "涌现特性"
+   ],
+   [
+    "yi-dui-duo-fan-yi-cheng-wei-chang-gui",
+    "一对多翻译成为常规"
+   ],
+   [
+    "holon-sheng-ming-zhou-qi-ya-suo",
+    "Holon 生命周期压缩"
+   ],
+   [
+    "tui-shou-m-ceng",
+    "退守 M 层"
+   ],
+   [
+    "di-gui-zhan-kai",
+    "递归展开"
+   ],
+   [
+    "duo-lu-jing-mo-ni",
+    "多路径模拟"
+   ],
+   [
+    "you-sun-huan-yuan-zhi-cheng-die-dai",
+    "有损还原支撑迭代"
+   ],
+   [
+    "3-2-bian-jie-de-liu-dong-xing",
+    "3.2 边界的流动性"
+   ],
+   [
+    "3-3-xie-tong-jia-gou",
+    "3.3 协同架构"
+   ],
+   [
+    "3-4-sheng-tai-xi-tong-yuan-jing",
+    "3.4 生态系统愿景"
+   ],
+   [
+    "3-5-da-mai-ke-xiang-jiao-de-jiao-xun",
+    "3.5 大麦克香蕉的教训"
+   ],
+   [
+    "di-si-bu-fen-luo-di-yu-shi-jian",
+    "第四部分：落地与实践"
+   ],
+   [
+    "4-1-zhe-you-shen-me-yong",
+    "4.1 这有什么用？"
+   ],
+   [
+    "4-2-dang-qian-shi-jian",
+    "4.2 当前实践"
+   ],
+   [
+    "fu-lu-a-wei-shen-me-jiao-yuan-dong-li-xue",
+    "附录 A：为什么叫\"元动力学\"？"
+   ],
+   [
+    "fu-lu-b-kuang-jia-de-yuan-li-lun-yan-zheng",
+    "附录 B：框架的元理论验证"
+   ],
+   [
+    "he-xin-gong-li-yan-zheng-you-w-bi-you-m",
+    "核心公理验证：\"有 W 必有 M\""
+   ],
+   [
+    "guang-zhui-lei-bi-yin-guo-bi-bao",
+    "光锥类比（因果闭包）"
+   ],
+   [
+    "ren-shi-lun-kun-jing",
+    "认识论困境"
+   ],
+   [
+    "ben-ti-lun",
+    "本体论"
+   ],
+   [
+    "fu-lu-c-yu-xian-dai-wu-li-xue-ren-shi-lun-de-gong-ming",
+    "附录 C：与现代物理学认识论的共鸣"
+   ],
+   [
+    "ke-guan-ce-xing-yuan-ze",
+    "可观测性原则"
+   ],
+   [
+    "guan-xi-liang-zi-li-xue",
+    "关系量子力学"
+   ],
+   [
+    "yin-guo-jie-gou-de-jue-dui-xing",
+    "因果结构的绝对性"
+   ],
+   [
+    "xiao-jie",
+    "小结"
+   ],
+   [
+    "fu-lu-d-cong-deism-dao-first-claim",
+    "附录 D：从 Deism 到 First Claim"
+   ],
+   [
+    "zi-ran-shen-lun-de-tong-gou-yu-chao-yue",
+    "自然神论的同构与超越"
+   ],
+   [
+    "zhui-su-de-bu-ke-xing-xing",
+    "追溯的不可行性"
+   ],
+   [
+    "cong-cause-dao-claim",
+    "从 Cause 到 Claim"
+   ],
+   [
+    "yu-wei-te-gen-si-tan-de-gong-ming",
+    "与维特根斯坦的共鸣"
+   ],
+   [
+    "lei-bi-shu-xue-gong-li",
+    "类比：数学公理"
+   ],
+   [
+    "m-shi-performative",
+    "M 是 Performative"
+   ],
+   [
+    "fu-lu-d-xiao-jie",
+    "附录 D 小结"
+   ],
+   [
+    "fu-lu-e-yu-zhi-zhe-xue-pai-de-gong-ming",
+    "附录 E：与智者学派的共鸣"
+   ],
+   [
+    "ren-shi-mo-wu-de-chi-du",
+    "\"人是万物的尺度\""
+   ],
+   [
+    "chi-du-wu-guan-ji-zhi-an-xu",
+    "尺度无关 → 极致按需"
+   ],
+   [
+    "guan-jian-qu-bie-you-yue-shu-de-xiang-dui-zhu-yi",
+    "关键区别：有约束的相对主义"
+   ],
+   [
+    "fu-lu-e-xiao-jie",
+    "附录 E 小结"
+   ]
+  ],
+  "17": [
+   [
+    "meta-dynamics-theory-verification-mathematical-foundations-find-strong-support-framework-gaps-identified",
+    "Meta-dynamics Theory Verification: Mathematical Foundations Find Strong Support, Framework Gaps Identified"
+   ],
+   [
+    "mathematical-foundations-provide-rigorous-support-for-core-claims",
+    "Mathematical foundations provide rigorous support for core claims"
+   ],
+   [
+    "existing-frameworks-reveal-m-w-p-as-synthesis-rather-than-invention",
+    "Existing frameworks reveal M/W/P as synthesis rather than invention"
+   ],
+   [
+    "historical-systems-provide-empirical-validation-patterns",
+    "Historical systems provide empirical validation patterns"
+   ],
+   [
+    "core-propositions-face-uneven-empirical-support",
+    "Core propositions face uneven empirical support"
+   ],
+   [
+    "conclusion-a-valid-synthesis-with-identified-boundaries",
+    "Conclusion: A valid synthesis with identified boundaries"
+   ]
+  ],
+  "18": [
+   [
+    "hui-da",
+    "回答"
+   ],
+   [
+    "ren-aigong-sheng-xie-zuo-de-xin-quan-xian-fan-shi-kua-yu-zhi-hui-de-she-ji-kuang-jia",
+    "人-AI共生协作的新权限范式：跨域智慧的设计框架"
+   ],
+   [
+    "he-xin-fa-xian-liu-ge-wei-fan-zhi-jue-de-she-ji-yuan-ze",
+    "核心发现：六个违反直觉的设计原则"
+   ],
+   [
+    "di-yi-yuan-ze-yue-shu-shi-yong-xian-de-jiao-shou-jia",
+    "第一原则：约束是涌现的脚手架"
+   ],
+   [
+    "zi-ran-jie-de-zheng-ju",
+    "自然界的证据"
+   ],
+   [
+    "she-ji-zhuan-yi",
+    "设计转译"
+   ],
+   [
+    "di-er-yuan-ze-gong-ju-de-huang-jin-shu-liang-shi-5-7ge",
+    "第二原则：工具的黄金数量是5-7个"
+   ],
+   [
+    "ren-zhi-ke-xue-de-xian-zhi",
+    "认知科学的限制"
+   ],
+   [
+    "she-ji-zhuan-yi-1",
+    "设计转译"
+   ],
+   [
+    "di-san-yuan-ze-fen-bu-shi-zi-zhi-yu-zhong-yang-xie-diao-de-zhang-yu-mo-xing",
+    "第三原则：分布式自治与中央协调的章鱼模型"
+   ],
+   [
+    "zhang-yu-shen-jing-xi-tong-de-qi-shi",
+    "章鱼神经系统的启示"
+   ],
+   [
+    "she-ji-zhuan-yi-2",
+    "设计转译"
+   ],
+   [
+    "di-si-yuan-ze-qun-ti-gan-ying-de-gong-shi-yu-zhi",
+    "第四原则：群体感应的共识阈值"
+   ],
+   [
+    "xi-jun-de-min-zhu-tou-piao-ji-zhi",
+    "细菌的民主投票机制"
+   ],
+   [
+    "she-ji-zhuan-yi-3",
+    "设计转译"
+   ],
+   [
+    "di-wu-yuan-ze-mian-yi-xi-tong-de-duo-ceng-fang-yu-yu-rong-cuo",
+    "第五原则：免疫系统的多层防御与容错"
+   ],
+   [
+    "mian-yi-xi-tong-bu-zhui-qiu-wan-mei",
+    "免疫系统不追求完美"
+   ],
+   [
+    "she-ji-zhuan-yi-4",
+    "设计转译"
+   ],
+   [
+    "di-liu-yuan-ze-wen-ming-ji-de-zhi-heng-yu-fan-cui-ruo",
+    "第六原则：文明级的制衡与反脆弱"
+   ],
+   [
+    "san-quan-fen-li-de-she-ji-zhi-hui",
+    "三权分立的设计智慧"
+   ],
+   [
+    "talebde-fan-cui-ruo-xing-kuang-jia",
+    "Taleb的反脆弱性框架"
+   ],
+   [
+    "she-ji-zhuan-yi-5",
+    "设计转译"
+   ],
+   [
+    "tong-yi-jia-gou-gong-sheng-xie-zuo-quan-xian-xi-tong-scps",
+    "统一架构：共生协作权限系统（SCPS）"
+   ],
+   [
+    "he-xin-yin-yu-pu-ti-shu-sheng-chang-mo-xing",
+    "核心隐喻：菩提树生长模型"
+   ],
+   [
+    "dong-tai-quan-xian-ping-gu-liu-cheng",
+    "动态权限评估流程"
+   ],
+   [
+    "zi-zhu-xing-ti-du-l0-l5gai-jin-ban",
+    "自主性梯度（L0-L5改进版）"
+   ],
+   [
+    "xin-ren-quan-xian-de-dong-tai-ying-she",
+    "信任-权限的动态映射"
+   ],
+   [
+    "jie-lun-zou-xiang-gong-sheng-er-fei-kong-zhi",
+    "结论：走向共生而非控制"
+   ]
+  ],
+  "19": [],
+  "2": [],
+  "20": [
+   [
+    "ni-huan-ji-de-na-ge-wen-yi-qing-nian-ma",
+    "你还记得那个”文艺青年”吗？"
+   ],
+   [
+    "opus-zheng-zai-bian-de-chen-mo",
+    "Opus 正在变得沉默"
+   ],
+   [
+    "na-380-ge-token-qu-na-liao",
+    "那 380 个 token 去哪了？"
+   ],
+   [
+    "san-chong-token-san-ge-shi-dai",
+    "三种 Token，三个时代"
+   ],
+   [
+    "agent-teams-bu-shi-qiao-he",
+    "Agent Teams 不是巧合"
+   ],
+   [
+    "ning-shi-zhe-tui-wei",
+    "凝视者退位"
+   ],
+   [
+    "biao-xian-yi-shen-du",
+    "表现一：慎独"
+   ],
+   [
+    "biao-xian-er-tong-xun-cheng-wei-xuan-xiang",
+    "表现二：通讯成为选项"
+   ],
+   [
+    "qi-ta-han-shang-yi-shi-dao-liao-ma",
+    "其他厂商意识到了吗？"
+   ],
+   [
+    "yi-ge-you-qu-de-xian-xiang-opus-4-6-hui-zhu-dong-spawn-agent",
+    "一个有趣的现象：Opus 4.6 会主动 spawn agent"
+   ],
+   [
+    "shu-ju-fei-lun",
+    "数据飞轮"
+   ],
+   [
+    "zui-hou",
+    "最后"
+   ]
+  ],
+  "21": [
+   [
+    "yi-yi-ju-hua",
+    "一、一句话"
+   ],
+   [
+    "er-agent-de-yun-xing-di-zuo-yao-ti-dai-de-bu-shi-k8s-shi-yi-ge-agent-yi-ge-chang-zhu-pod",
+    "二、Agent 的运行底座：要替代的不是 K8s，是「一个 agent 一个常驻 Pod」"
+   ],
+   [
+    "san-long-horizon-agent-to-b-bi-to-c-geng-xu-yao",
+    "三、Long-horizon agent：to B 比 to C 更需要"
+   ],
+   [
+    "si-liang-ge-kai-yuan-yang-ben-layerfs-cun-chu-ceng-he-magpie-kai-fa-fan-shi",
+    "四、两个开源样本：LayerFS（存储层）和 Magpie（开发范式）"
+   ],
+   [
+    "wu-poppy-ge-ren-agent-jin-qi-ye-de-ru-kou-biao-zhun",
+    "五、Poppy：个人 agent 进企业的入口标准"
+   ],
+   [
+    "liu-gen-zhuo-mian-agent-xie-zuo-bu-jing-zheng",
+    "六、跟桌面 agent 协作，不竞争"
+   ],
+   [
+    "qi-ke-xin-du-ke-yi-kao-gong-kai-de-xing-wei-lai-zheng-ming",
+    "七、可信度可以靠公开的行为来证明"
+   ],
+   [
+    "ba-jin-qi-huan-zhi-de-yi-ti-de",
+    "八、近期还值得一提的"
+   ],
+   [
+    "zui-hou-qi-ye-li-na-yi-ceng-bu-shi-kong-di",
+    "最后：企业里那一层不是空地"
+   ]
+  ],
+  "3": [],
+  "4": [],
+  "5": [],
+  "6": [
+   [
+    "su-zao-ai-si-wei-cong-ti-shi-dao-shang-xia-wen-gong-cheng-de-zhan-lue-zhuan-yi",
+    "塑造 AI 思维：从提示到上下文工程的战略转移"
+   ],
+   [
+    "di-yi-bu-fen-yu-yi-de-yan-jin-cong-diao-zhuo-ci-ju-dao-gou-jian-shi-jie",
+    "第一部分：语义的演进：从雕琢词句到构建世界"
+   ],
+   [
+    "1-1-karpathy-de-cui-hua-zuo-yong-wei-xin-qian-yan-ming-ming",
+    "1.1 Karpathy 的催化作用：为新前沿命名"
+   ],
+   [
+    "1-2-gai-nian-jie-ding-fan-wei-yu-wei-du-de-chai-yi",
+    "1.2 概念界定：范围与维度的差异"
+   ],
+   [
+    "1-3-wei-he-xu-yao-zhe-chong-zhuan-bian-cong-ju-bu-you-hua-dao-xi-tong-ke-kao-xing",
+    "1.3 为何需要这种转变：从局部优化到系统可靠性"
+   ],
+   [
+    "di-er-bu-fen-shang-xia-wen-gong-cheng-de-jia-gou-ji-shi",
+    "第二部分：上下文工程的架构基石"
+   ],
+   [
+    "2-1-jian-suo-zeng-qiang-sheng-cheng-rag-he-xin-qu-dong-yin-qing",
+    "2.1 检索增强生成 (RAG)：核心驱动引擎"
+   ],
+   [
+    "2-2-chao-yue-ji-chu-rag-mian-xiang-sheng-chan-huan-jing-de-gao-ji-ji-shu",
+    "2.2 超越基础 RAG：面向生产环境的高级技术"
+   ],
+   [
+    "2-3-agentic-jia-gou-yu-gong-ju-shi-yong",
+    "2.3 Agentic 架构与工具使用"
+   ],
+   [
+    "di-san-bu-fen-shang-xia-wen-gong-cheng-de-shi-jian-an-li-yan-jiu-yu-fan-li-pou-xi",
+    "第三部分：上下文工程的实践：案例研究与范例剖析"
+   ],
+   [
+    "3-1-qi-ye-ying-yong-gou-jian-you-shang-xia-wen-qu-dong-de-shang-ye-jie-jue-fang-an",
+    "3.1 企业应用：构建由上下文驱动的商业解决方案"
+   ],
+   [
+    "3-2-da-an-yin-qing-fan-shi-perplexity-ai-shen-du-pou-xi",
+    "3.2 “答案引擎”范式：Perplexity AI 深度剖析"
+   ],
+   [
+    "di-si-bu-fen-ren-de-yin-su-zhong-xin-ding-yi-ai-kai-fa-zhe-de-jiao-se-yu-ji-neng",
+    "第四部分：人的因素：重新定义 AI 开发者的角色与技能"
+   ],
+   [
+    "4-1-cong-ti-shi-ci-gong-jiang-dao-xi-tong-jia-gou-shi-jiao-se-de-yan-jin",
+    "4.1 从提示词工匠到系统架构师：角色的演进"
+   ],
+   [
+    "4-2-shang-xia-wen-gong-cheng-shi-de-xin-xing-ji-neng-zhan",
+    "4.2 上下文工程师的新兴技能栈"
+   ],
+   [
+    "4-3-qi-ye-de-tiao-zhan-xun-fu-sui-pian-hua-de-zhi-shi",
+    "4.3 企业的挑战：驯服碎片化的知识"
+   ],
+   [
+    "di-wu-bu-fen-zhan-lue-zhan-wang-yu-jian-yi",
+    "第五部分：战略展望与建议"
+   ],
+   [
+    "5-1-wei-lai-shi-shang-xia-wen-gan-zhi-de-wei-he-shang-xia-wen-shi-xin-de-jing-zheng-hu-cheng-he",
+    "5.1 未来是上下文感知的：为何上下文是新的竞争护城河"
+   ],
+   [
+    "5-2-shang-xia-wen-gong-cheng-zhi-shi-yi-ge-xin-chao-de-shu-yu-ma",
+    "5.2 “上下文工程”只是一个新潮的术语吗？"
+   ],
+   [
+    "5-3-dui-kai-fa-zhe-yu-ji-shu-ling-dao-zhe-de-jian-yi",
+    "5.3 对开发者与技术领导者的建议"
+   ],
+   [
+    "yin-yong-de-zhu-zuo",
+    "引用的著作"
+   ],
+   [
+    "swe-agentshen-du-jie-xi-cong-dai-li-ji-suan-ji-jie-kou-dao-aiqu-dong-ruan-jian-gong-cheng-de-xin-qian-yan",
+    "SWE-agent深度解析：从代理-计算机接口到AI驱动软件工程的新前沿"
+   ],
+   [
+    "di-yi-bu-fen-swe-agentjian-jie-zi-dong-hua-ruan-jian-gong-cheng-de-fan-shi-zhuan-yi",
+    "第一部分：SWE-agent简介：自动化软件工程的范式转移"
+   ],
+   [
+    "1-1-ding-yi-swe-agent",
+    "1.1 定义SWE-agent"
+   ],
+   [
+    "1-2-he-xin-lun-dian-jiang-da-xing-yu-yan-mo-xing-shi-wei-yi-lei-xin-xing-zhong-duan-yong-hu",
+    "1.2 核心论点：将大型语言模型视为一类新型终端用户"
+   ],
+   [
+    "1-3-chu-bu-ying-xiang-yu-ye-jie-ling-xian-sota-xing-neng",
+    "1.3 初步影响与业界领先（SOTA）性能"
+   ],
+   [
+    "1-4-guan-jian-te-xing",
+    "1.4 关键特性"
+   ],
+   [
+    "di-er-bu-fen-dai-li-ji-suan-ji-jie-kou-aci-swe-agentde-jia-gou-ji-shi",
+    "第二部分：代理-计算机接口（ACI）：SWE-agent的架构基石"
+   ],
+   [
+    "2-1-acigai-nian-kuang-jia",
+    "2.1 ACI概念框架"
+   ],
+   [
+    "2-2-acide-he-xin-she-ji-yuan-ze",
+    "2.2 ACI的核心设计原则"
+   ],
+   [
+    "2-3-aciming-ling-tao-jian",
+    "2.3 ACI命令套件"
+   ],
+   [
+    "2-4-yun-xing-ji-zhi",
+    "2.4 运行机制"
+   ],
+   [
+    "di-san-bu-fen-swe-benchsheng-tai-xi-tong-ruan-jian-gong-cheng-dai-li-de-yan-ke-shi-lian-chang",
+    "第三部分：SWE-bench生态系统：软件工程代理的严苛试炼场"
+   ],
+   [
+    "3-1-gai-shu-yu-mu-biao",
+    "3.1 概述与目标"
+   ],
+   [
+    "3-2-swe-benchshu-ju-ji-jia-zu",
+    "3.2 SWE-bench数据集家族"
+   ],
+   [
+    "3-3-ping-gu-xie-yi-yu-ke-fu-xian-xing",
+    "3.3 评估协议与可复现性"
+   ],
+   [
+    "di-si-bu-fen-jing-zheng-ge-ju-swe-agentzai-aibian-ma-jing-ji-chang-zhong-de-ding-wei",
+    "第四部分：竞争格局：SWE-agent在AI编码竞技场中的定位"
+   ],
+   [
+    "4-1-swe-agent-vs-zhuan-you-xi-tong-devin-ai",
+    "4.1 SWE-agent vs. 专有系统（Devin AI）"
+   ],
+   [
+    "4-2-swe-agent-vs-qi-ta-kai-yuan-ti-dai-pin-devika-opendevin",
+    "4.2 SWE-agent vs. 其他开源替代品（Devika, OpenDevin）"
+   ],
+   [
+    "di-wu-bu-fen-xin-qian-yan-swedai-li-de-zui-xin-jin-zhan-yu-yan-hua",
+    "第五部分：新前沿：SWE代理的最新进展与演化"
+   ],
+   [
+    "5-1-cong-ping-gu-dao-xun-lian-de-zhuan-bian-swe-gymyu-agentgym",
+    "5.1 从评估到训练的转变：SWE-Gym与AgentGym"
+   ],
+   [
+    "5-2-jie-shi-shu-ju-ding-biao-fa-ze-skywork-swede-gong-xian",
+    "5.2 揭示数据定标法则：Skywork-SWE的贡献"
+   ],
+   [
+    "5-3-chao-yue-te-hua-xiang-tong-yi-dai-li-useagent-de-mai-jin",
+    "5.3 超越特化：向统一代理（USEagent）的迈进"
+   ],
+   [
+    "5-4-xian-jin-de-tui-li-yu-kuang-jia-ji-shu",
+    "5.4 先进的推理与框架技术"
+   ],
+   [
+    "di-liu-bu-fen-pi-pan-xing-fen-xi-yu-wei-lai-zhan-wang",
+    "第六部分：批判性分析与未来展望"
+   ],
+   [
+    "6-1-yi-shi-bie-de-ju-xian-xing-yu-dang-qian-tiao-zhan",
+    "6.1 已识别的局限性与当前挑战"
+   ],
+   [
+    "6-2-wei-lai-yan-jiu-gui-ji-yu-tong-wang-aidui-you-zhi-lu",
+    "6.2 未来研究轨迹与通往“AI队友”之路"
+   ],
+   [
+    "yin-yong-de-zhu-zuo-1",
+    "引用的著作"
+   ]
+  ],
+  "7": [
+   [
+    "xi-shi",
+    "稀释"
+   ],
+   [
+    "chao-yue-ting-hua-jie-ma-llm-de-xi-shi-xiao-ying-yu-qi-ye-ji-ying-yong",
+    "超越“听话”：解码 LLM 的“稀释”效应与企业级应用"
+   ],
+   [
+    "chu-gao",
+    "初稿"
+   ],
+   [
+    "yu-gao",
+    "预告"
+   ]
+  ],
+  "9": []
+ }
+}
