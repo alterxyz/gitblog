@@ -4,8 +4,9 @@
 // 1. Every address of the old Zola site (site/legacy.json) is either a page
 //    or a redirect to a page that exists.
 // 2. rss.xml lists every post, each linking to /posts/issue-N/.
-// 3. The pages added for this blog exist, and none of upstream's personal
-//    links or text is left (the friends page may name upstream's blog).
+// 3. The friends and artifacts pages exist, and none of upstream's personal
+//    links or text is left in the site's own parts (the friends page may
+//    name upstream's blog; posts may mention anything).
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -71,18 +72,31 @@ if (links.length !== posts.length) {
 for (const path of ["/friends/", "/artifacts/"]) {
   if (!(await isFile(path))) fail(`${path}: missing`);
 }
+// Upstream's details would come from the site configuration: the <head>
+// (description, social cards), the header menu, the footer's social links,
+// the About page and the feed's channel. Posts, comments and the search index
+// are the author's writing and may mention anything, so they are not checked.
 const forbidden = [/issue-282/, /t\.me\//, /telegram/i, /hyi0618/, /zouzou/i, /yihong0618\.me/, /People Die, but Long Live GitHub/];
+const siteParts = html =>
+  [/<head\b[\s\S]*?<\/head>/, /<header\b[\s\S]*?<\/header>/, /<footer\b[\s\S]*?<\/footer>/]
+    .map(pattern => html.match(pattern)?.[0] ?? "")
+    .join("\n");
 async function* htmlFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) yield* htmlFiles(path);
-    else if (/\.(html|xml|txt|json|js)$/.test(entry.name)) yield path;
+    else if (entry.name.endsWith(".html")) yield path;
   }
 }
+const checked = [];
 for await (const path of htmlFiles(distDir)) {
   const relative = path.slice(distDir.length);
   if (relative === "/friends/index.html") continue;
-  const text = await readFile(path, "utf8");
+  const html = await readFile(path, "utf8");
+  checked.push([relative, relative === "/about/index.html" ? html : siteParts(html)]);
+}
+checked.push(["/rss.xml (channel)", rss.split("<item>")[0]]);
+for (const [relative, text] of checked) {
   for (const pattern of forbidden) {
     if (pattern.test(text)) fail(`${relative}: contains ${pattern}`);
   }
