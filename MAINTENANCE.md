@@ -40,21 +40,41 @@ To see upstream code changes since the last review:
 ```sh
 git remote add upstream https://github.com/yihong0618/gitblog.git  # once per clone
 git fetch upstream
-git diff b87039a..upstream/master -- . ':!BACKUP' ':!README.md' ':!feed.xml'
+git diff 0ff2f9b..upstream/master -- . ':!BACKUP' ':!README.md' ':!feed.xml'
 ```
 
-Last review: upstream `b87039a` (2026-12-09). After a review, replace that
-commit in the command above. The follow-up plan from the last review is in
-`TODO.md`.
+Last review: upstream `0ff2f9b` (2026-12-10). After a review, replace that
+commit in the command above. Open follow-up work is in `TODO.md`.
 
 - Ported: isite v0.2.4 (renamed release files), code highlighting and emoji
   shortcodes in `config.toml`, and explicit read permissions for the Pages job.
+  From the 2026-12 review: a Pages artifact named per run attempt, a wait for
+  that artifact before deploying, and the `actions: read` permission it needs.
 - Not ported: the July 2026 move from Zola to Astro (AstroPaper theme, a fork
   of isite, CJK preview images, an RSS check). It changes the site design and
   moves posts from `/issue-N/` to `/posts/issue-N/`, so old links would break.
   On 2026-11-16 the owner decided to stay on Zola for now. If a new design is
   wanted later, migrate with redirects from every old `/issue-N/` address.
+  Later Astro-only work (search index, page scripts, `verify_site.mjs`) and
+  the `tui/` reader are not ported either.
 
-isite v0.2.4 with Zola v0.20.0 is the pair that upstream ran from 2025-11 to
-2026-07. Newer releases exist; upgrade the two together and check the
-deployed pages afterwards.
+## Versions
+
+The Pages workflow pins three things; upgrade them together and compare the
+built pages with the live site before pushing.
+
+- isite v0.3.2 (`ISITE_VERSION`). isite v0.4 renders each post to HTML
+  itself, so Zola no longer sees the headings: the table of contents
+  disappears, heading anchors such as `/issue-7/#xi-shi` change, and code
+  blocks lose their colours in the even theme. Stay on v0.3.x unless the
+  site moves to another engine. isite v0.4 also defaults to Hugo, so a newer
+  isite needs `--engine zola`, which the workflow already passes.
+- Zola v0.23.6 (`ZOLA_VERSION`). Zola 0.22 moved highlighting to
+  `[markdown.highlighting]` with new theme names; `one-dark-pro` is the
+  closest to the old default. Zola 0.23 runs Tera on post content, so
+  `skip_content_templating` keeps text such as `{{ name }}` or `{% if %}` in
+  a post as it is; without it one such post fails the whole build.
+- The even theme at a fixed commit (`EVEN_REVISION`) of branch `terav2` in
+  `kemingy/even`, the port of the theme to Zola 0.23. The default branch
+  `main` still targets older Zola. If that commit ever becomes unreachable,
+  the build fails at the theme step; pick the new head of the Zola 0.23 port.
