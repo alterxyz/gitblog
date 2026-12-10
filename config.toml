@@ -8,6 +8,9 @@ taxonomies = [
     {name = "categories", feed = true},
     {name = "tags", feed = true},
 ]
+# Zola 0.23 renders Tera syntax inside content; posts are plain Markdown, so
+# a "{{" in a post must stay text instead of failing the build.
+skip_content_templating = ["**"]
 [extra]
 even_title = "alterxyz's Blog"
 even_menu = [
@@ -18,5 +21,9 @@ even_menu = [
     {url = "$BASE_URL/friends/", name = "Friends"},
 ]
 [markdown]
-highlight_code = true
 render_emoji = true
+# Zola 0.22+ adds rel="external" to outside links by default; keep the old markup.
+external_links_external = false
+[markdown.highlighting]
+# Closest built-in theme to base16-ocean-dark, the default before Zola 0.22.
+theme = "one-dark-pro"

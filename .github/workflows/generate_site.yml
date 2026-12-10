@@ -46,8 +46,10 @@ jobs:
       pages: write
     env:
       GH_TOKEN: ${{ github.token }}
-      ISITE_VERSION: v0.2.4
-      ZOLA_VERSION: v0.20.0
+      ISITE_VERSION: v0.3.2
+      ZOLA_VERSION: v0.23.6
+      # kemingy/even, branch terav2: the even theme ported to Zola 0.23 (Tera v2).
+      EVEN_REVISION: 56015feedb5b3d6a7b74c077568449892cf8b458
       USER: ${{ github.repository_owner }}
       REPO: ${{ github.event.repository.name }}
       BASE_URL: https://blog.alterxyz.com # change to your own domain
@@ -68,8 +70,9 @@ jobs:
         run: |
           gh release download $ISITE_VERSION --repo kemingy/isite -p '*linux_amd64*' --output isite.tar.gz
           tar zxf isite.tar.gz && mv isite /usr/local/bin
-          isite generate --user $USER --repo $REPO
-          gh release download $ZOLA_VERSION --repo getzola/zola -p '*x86_64-unknown-linux*' --output zola.tar.gz
+          isite generate --engine zola --theme even --theme-repo kemingy/even \
+            --theme-revision $EVEN_REVISION --user $USER --repo $REPO
+          gh release download $ZOLA_VERSION --repo getzola/zola -p '*x86_64-unknown-linux-gnu*' --output zola.tar.gz
           tar zxf zola.tar.gz && mv zola /usr/local/bin
           cp config.toml output/config.toml
           mkdir -p output/static
