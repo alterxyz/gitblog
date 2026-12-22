@@ -1,11 +1,11 @@
 Hello! Let's walk with worlds!
 
 ## 最近更新
+- [有些地方就该 ship 垃圾](https://github.com/alterxyz/gitblog/issues/22)--2026-12-22
 - [注意力笔记 · 2026 年 11 月中：Personal agent 是红海，企业要的是它下面那一层](https://github.com/alterxyz/gitblog/issues/21)--2026-11-17
 - [Opus 的话越来越少了，这可能不是 bug 而是 Anthropic 在训 Multi-Agent](https://github.com/alterxyz/gitblog/issues/20)--2026-02-13
 - [问系列 - 或许是个好问题呢](https://github.com/alterxyz/gitblog/issues/19)--2026-01-23
 - [问：新范式的权限与注意力](https://github.com/alterxyz/gitblog/issues/18)--2026-01-23
-- [Meta-dynamics Theory Verification: Mathematical Foundations Find Strong Support Framework Gaps Identified](https://github.com/alterxyz/gitblog/issues/17)--2026-01-18
 ## 注意力笔记
 
 - [注意力笔记 · 2026 年 11 月中：Personal agent 是红海，企业要的是它下面那一层](https://github.com/alterxyz/gitblog/issues/21)--2026-11-17
