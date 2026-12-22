@@ -1,11 +1,11 @@
 Hello! Let's walk with worlds!
 
 ## 最近更新
+- [不是入口，是入口之后的服务](https://github.com/alterxyz/gitblog/issues/25)--2026-12-22
 - [Real Goal 比坚持可靠](https://github.com/alterxyz/gitblog/issues/24)--2026-12-22
 - [地基错了，越 cook 越是一坨](https://github.com/alterxyz/gitblog/issues/23)--2026-12-22
 - [有些地方就该 ship 垃圾](https://github.com/alterxyz/gitblog/issues/22)--2026-12-22
 - [注意力笔记 · 2026 年 11 月中：Personal agent 是红海，企业要的是它下面那一层](https://github.com/alterxyz/gitblog/issues/21)--2026-11-17
-- [Opus 的话越来越少了，这可能不是 bug 而是 Anthropic 在训 Multi-Agent](https://github.com/alterxyz/gitblog/issues/20)--2026-02-13
 ## 注意力笔记
 
 - [注意力笔记 · 2026 年 11 月中：Personal agent 是红海，企业要的是它下面那一层](https://github.com/alterxyz/gitblog/issues/21)--2026-11-17
